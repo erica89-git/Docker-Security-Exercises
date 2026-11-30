@@ -14,14 +14,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: Make builder.sh executable in Git
+      - name: Set executable permission
         run: |
-          chmod +x 3_3/builder.sh
           git update-index --chmod=+x 3_3/builder.sh
+          git ls-files -s 3_3/builder.sh
 
-      - name: Commit permission change
+      - name: Commit permission
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Make builder.sh executable"
+          git commit --allow-empty -m "Make builder.sh executable"
           git push
