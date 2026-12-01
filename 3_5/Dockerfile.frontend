@@ -11,12 +11,12 @@ COPY code/example-frontend .
 
 RUN npm install
 
-RUN npm run build
+RUN REACT_APP_BACKEND_URL=http://localhost:8080 npm run build
 
 RUN npm install -g serve
 
-RUN useradd -m appuser
-RUN chown -R appuser:appuser /usr/src/app
+RUN useradd -m appuser && \
+    chown -R appuser:appuser /usr/src/app
 
 USER appuser
 
