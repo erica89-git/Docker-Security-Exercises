@@ -10,6 +10,8 @@ RUN go build && \
     adduser -D appuser && \
     chown -R appuser:appuser /usr/src/app
 
+ENV REQUEST_ORIGIN=http://localhost:5001
+
 USER appuser
 
 CMD ["./server"]
