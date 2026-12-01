@@ -1,0 +1,15 @@
+FROM golang:1.16-alpine
+
+WORKDIR /usr/src/app
+
+COPY code/example-backend .
+
+RUN go build && \
+    rm -rf cache controller common pgconnection router && \
+    rm -f app.go app_test.go go.mod go.sum && \
+    adduser -D appuser && \
+    chown -R appuser:appuser /usr/src/app
+
+USER appuser
+
+CMD ["./server"]
