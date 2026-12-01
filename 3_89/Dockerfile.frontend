@@ -1,0 +1,22 @@
+FROM node:16-alpine AS build
+
+WORKDIR /usr/src/app
+
+COPY code/example-frontend .
+
+RUN npm install && \
+    REACT_APP_BACKEND_URL=http://localhost:8080 npm run build
+
+FROM node:16-alpine
+
+WORKDIR /usr/src/app
+
+RUN npm install -g serve && \
+    adduser -D appuser && \
+    chown -R appuser:appuser /usr/src/app
+
+COPY --from=build --chown=appuser:appuser /usr/src/app/build ./build
+
+USER appuser
+
+CMD ["serve", "-s", "-l", "5001", "build"]
