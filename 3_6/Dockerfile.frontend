@@ -9,7 +9,7 @@ RUN apt-get update && \
     curl -fsSL https://deb.nodesource.com/setup_16.x | bash - && \
     apt-get install -y nodejs && \
     npm install && \
-    npm run build && \
+    REACT_APP_BACKEND_URL=http://localhost:8080 npm run build && \
     npm install -g serve && \
     rm -rf src && \
     rm -rf node_modules && \
