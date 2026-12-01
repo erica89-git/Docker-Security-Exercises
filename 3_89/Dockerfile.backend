@@ -11,6 +11,8 @@ FROM scratch
 
 COPY --from=build /usr/src/app/server /server
 
+ENV REQUEST_ORIGIN=http://localhost:5001
+
 EXPOSE 8080
 
 ENTRYPOINT ["/server"]
