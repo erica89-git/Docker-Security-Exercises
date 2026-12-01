@@ -6,8 +6,10 @@ COPY code/example-backend .
 
 RUN go build
 
-RUN useradd -m appuser
-RUN chown -R appuser:appuser /usr/src/app
+RUN useradd -m appuser && \
+    chown -R appuser:appuser /usr/src/app
+
+ENV REQUEST_ORIGIN=http://localhost:5001
 
 USER appuser
 
