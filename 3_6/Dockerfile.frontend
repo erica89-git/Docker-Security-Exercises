@@ -1,0 +1,23 @@
+FROM ubuntu:24.04
+
+WORKDIR /usr/src/app
+
+RUN apt-get update && \
+    apt-get install -y curl && \
+    curl -fsSL https://deb.nodesource.com/setup_16.x | bash - && \
+    apt-get install -y nodejs && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY code/example-frontend .
+
+RUN npm install && \
+    npm run build && \
+    npm install -g serve && \
+    rm -rf src && \
+    rm -rf node_modules && \
+    useradd -m appuser && \
+    chown -R appuser:appuser /usr/src/app
+
+USER appuser
+
+CMD ["serve", "-s", "-l", "5001", "build"]
